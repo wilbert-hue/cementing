@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react'
 import { useDashboardStore } from '@/lib/store'
-import { TrendingUp, DollarSign, Calendar, Activity } from 'lucide-react'
+import { TrendingUp, DollarSign, Calendar, Activity, AlertTriangle } from 'lucide-react'
 import { formatIndianNumber, formatIndianNumberWithCommas, formatCurrencyValue } from '@/lib/utils'
 
 export function GlobalKPICards() {
@@ -273,6 +273,14 @@ export function GlobalKPICards() {
               </p>
             </div>
           </div>
+        </div>
+
+        {/* Demo Data Disclaimer */}
+        <div className="mt-3 flex items-start gap-2 bg-amber-50 border border-amber-300 rounded-md px-3 py-2">
+          <AlertTriangle className="h-4 w-4 text-amber-600 flex-shrink-0 mt-0.5" />
+          <p className="text-xs text-amber-800">
+            <span className="font-semibold">NOTE:</span> All the data in the dashboard is demo data. No real world data is related to this.
+          </p>
         </div>
       </div>
     </div>
