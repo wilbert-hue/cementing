@@ -1,28 +1,34 @@
 {
   "Global": {
-    "By Type": {
-      "Sub-Normothermic Perfusion (20–34°C)": {},
-      "Warm or Normothermic Perfusion (35–37°C)": {}
+    "By Service Type": {
+      "Primary Cementing Services": {},
+      "Squeeze Cementing Services": {},
+      "Casing Leak Repair Cementing Services": {},
+      "Water Shutoff Cementing Services": {},
+      "Gas Shutoff Cementing Services": {},
+      "Plugging and Abandonment Cementing Services": {},
+      "Other Remedial Cementing Services (Micro-annulus Repair, Channel Repair, Cement Top-up, Annular Integrity Restoration, Lost-circulation Repair Cementing)": {}
     },
-    "By Organ Type": {
-      "Liver": {},
-      "Heart": {},
-      "Lung": {},
-      "Kidney": {},
-      "Others (Pancreas, Small bowel / Intestine, Composite Tissues / Limb Perfusion (emerging use cases))": {}
+    "By Well Type": {
+      "Oil Wells": {},
+      "Gas Wells": {},
+      "Geothermal Wells": {}
     },
-    "Application / Use Case": {
-      "Organ Preservation": {},
-      "Viability Assessment": {},
-      "Physiologic Transport": {},
-      "Reconditioning Marginal Organs": {},
-      "Others (Research Use / Protocol development)": {}
+    "By Well Location": {
+      "Onshore Wells": {},
+      "Offshore Wells": {}
+    },
+    "By Well Lifecycle Stage": {
+      "Well Construction": {},
+      "Well Repair and Intervention": {},
+      "Well Abandonment and Decommissioning": {}
     },
     "By End User": {
-      "Hospitals & Clinics": {},
-      "Specialty Clinic/Centers": {},
-      "Transplant Centers": {},
-      "Others (Research Institutes/Centers, Organ Procurement Organizations, etc.)": {}
+      "National Oil Companies": {},
+      "International Oil Companies": {},
+      "Independent Exploration and Production Companies": {},
+      "Geothermal Project Developers": {},
+      "Carbon Capture and Storage Project Operators": {}
     },
     "By Region": {
       "North America": {
@@ -32,8 +38,8 @@
       "Europe": {
         "U.K.": {},
         "Germany": {},
-        "Italy": {},
         "France": {},
+        "Italy": {},
         "Spain": {},
         "Russia": {},
         "Rest of Europe": {}
@@ -55,6 +61,10 @@
       },
       "Middle East & Africa": {
         "GCC": {},
+        "Nigeria": {},
+        "Angola": {},
+        "Egypt": {},
+        "Algeria": {},
         "South Africa": {},
         "Rest of Middle East & Africa": {}
       }

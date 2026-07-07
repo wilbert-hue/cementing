@@ -7,98 +7,110 @@ const years = [2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031,
 // Geographies with their region grouping
 const regions = {
   "North America": ["U.S.", "Canada"],
-  "Europe": ["U.K.", "Germany", "Italy", "France", "Spain", "Russia", "Rest of Europe"],
+  "Europe": ["U.K.", "Germany", "France", "Italy", "Spain", "Russia", "Rest of Europe"],
   "Asia Pacific": ["China", "India", "Japan", "South Korea", "ASEAN", "Australia", "Rest of Asia Pacific"],
   "Latin America": ["Brazil", "Argentina", "Mexico", "Rest of Latin America"],
-  "Middle East & Africa": ["GCC", "South Africa", "Rest of Middle East & Africa"]
+  "Middle East & Africa": ["GCC", "Nigeria", "Angola", "Egypt", "Algeria", "South Africa", "Rest of Middle East & Africa"]
 };
 
 // New segment definitions with market share splits (proportions within each segment type)
 const segmentTypes = {
-  "By Type": {
-    "Sub-Normothermic Perfusion (20–34°C)": 0.55,
-    "Warm or Normothermic Perfusion (35–37°C)": 0.45
+  "By Service Type": {
+    "Primary Cementing Services": 0.42,
+    "Squeeze Cementing Services": 0.14,
+    "Casing Leak Repair Cementing Services": 0.10,
+    "Water Shutoff Cementing Services": 0.08,
+    "Gas Shutoff Cementing Services": 0.06,
+    "Plugging and Abandonment Cementing Services": 0.13,
+    "Other Remedial Cementing Services (Micro-annulus Repair, Channel Repair, Cement Top-up, Annular Integrity Restoration, Lost-circulation Repair Cementing)": 0.07
   },
-  "By Organ Type": {
-    "Liver": 0.35,
-    "Heart": 0.22,
-    "Lung": 0.18,
-    "Kidney": 0.15,
-    "Others (Pancreas, Small bowel / Intestine, Composite Tissues / Limb Perfusion (emerging use cases))": 0.10
+  "By Well Type": {
+    "Oil Wells": 0.62,
+    "Gas Wells": 0.30,
+    "Geothermal Wells": 0.08
   },
-  "Application / Use Case": {
-    "Organ Preservation": 0.30,
-    "Viability Assessment": 0.25,
-    "Physiologic Transport": 0.20,
-    "Reconditioning Marginal Organs": 0.15,
-    "Others (Research Use / Protocol development)": 0.10
+  "By Well Location": {
+    "Onshore Wells": 0.68,
+    "Offshore Wells": 0.32
+  },
+  "By Well Lifecycle Stage": {
+    "Well Construction": 0.55,
+    "Well Repair and Intervention": 0.28,
+    "Well Abandonment and Decommissioning": 0.17
   },
   "By End User": {
-    "Hospitals & Clinics": 0.40,
-    "Specialty Clinic/Centers": 0.25,
-    "Transplant Centers": 0.25,
-    "Others (Research Institutes/Centers, Organ Procurement Organizations, etc.)": 0.10
+    "National Oil Companies": 0.34,
+    "International Oil Companies": 0.28,
+    "Independent Exploration and Production Companies": 0.24,
+    "Geothermal Project Developers": 0.08,
+    "Carbon Capture and Storage Project Operators": 0.06
   }
 };
 
 // Regional base values (USD Million) for 2021 - total market per region
-// Global Normothermic Machine Perfusion market ~$300M in 2021, growing ~12% CAGR
+// Global Well Cementing Services market ~$9.5B in 2021
 const regionBaseValues = {
-  "North America": 120,
-  "Europe": 90,
-  "Asia Pacific": 50,
-  "Latin America": 20,
-  "Middle East & Africa": 15
+  "North America": 3200,
+  "Europe": 1400,
+  "Asia Pacific": 2200,
+  "Latin America": 900,
+  "Middle East & Africa": 1800
 };
 
 // Country share within region (must sum to ~1.0)
 const countryShares = {
-  "North America": { "U.S.": 0.82, "Canada": 0.18 },
-  "Europe": { "U.K.": 0.18, "Germany": 0.22, "Italy": 0.12, "France": 0.16, "Spain": 0.10, "Russia": 0.08, "Rest of Europe": 0.14 },
-  "Asia Pacific": { "China": 0.28, "India": 0.12, "Japan": 0.25, "South Korea": 0.12, "ASEAN": 0.10, "Australia": 0.07, "Rest of Asia Pacific": 0.06 },
-  "Latin America": { "Brazil": 0.45, "Argentina": 0.15, "Mexico": 0.25, "Rest of Latin America": 0.15 },
-  "Middle East & Africa": { "GCC": 0.45, "South Africa": 0.25, "Rest of Middle East & Africa": 0.30 }
+  "North America": { "U.S.": 0.78, "Canada": 0.22 },
+  "Europe": { "U.K.": 0.16, "Germany": 0.14, "France": 0.12, "Italy": 0.10, "Spain": 0.09, "Russia": 0.20, "Rest of Europe": 0.19 },
+  "Asia Pacific": { "China": 0.30, "India": 0.16, "Japan": 0.10, "South Korea": 0.08, "ASEAN": 0.16, "Australia": 0.12, "Rest of Asia Pacific": 0.08 },
+  "Latin America": { "Brazil": 0.42, "Argentina": 0.16, "Mexico": 0.28, "Rest of Latin America": 0.14 },
+  "Middle East & Africa": { "GCC": 0.38, "Nigeria": 0.14, "Angola": 0.10, "Egypt": 0.10, "Algeria": 0.09, "South Africa": 0.08, "Rest of Middle East & Africa": 0.11 }
 };
 
 // Growth rates (CAGR) per region - slightly different for variety
 const regionGrowthRates = {
-  "North America": 0.115,
-  "Europe": 0.108,
-  "Asia Pacific": 0.145,
-  "Latin America": 0.125,
-  "Middle East & Africa": 0.118
+  "North America": 0.038,
+  "Europe": 0.032,
+  "Asia Pacific": 0.052,
+  "Latin America": 0.045,
+  "Middle East & Africa": 0.048
 };
 
 // Segment-specific growth multipliers (relative to regional base CAGR)
 const segmentGrowthMultipliers = {
-  "By Type": {
-    "Sub-Normothermic Perfusion (20–34°C)": 0.95,
-    "Warm or Normothermic Perfusion (35–37°C)": 1.07
+  "By Service Type": {
+    "Primary Cementing Services": 0.95,
+    "Squeeze Cementing Services": 1.05,
+    "Casing Leak Repair Cementing Services": 1.08,
+    "Water Shutoff Cementing Services": 1.02,
+    "Gas Shutoff Cementing Services": 1.00,
+    "Plugging and Abandonment Cementing Services": 1.25,
+    "Other Remedial Cementing Services (Micro-annulus Repair, Channel Repair, Cement Top-up, Annular Integrity Restoration, Lost-circulation Repair Cementing)": 1.10
   },
-  "By Organ Type": {
-    "Liver": 1.08,
-    "Heart": 1.05,
-    "Lung": 1.12,
-    "Kidney": 0.95,
-    "Others (Pancreas, Small bowel / Intestine, Composite Tissues / Limb Perfusion (emerging use cases))": 1.20
+  "By Well Type": {
+    "Oil Wells": 0.92,
+    "Gas Wells": 1.05,
+    "Geothermal Wells": 1.45
   },
-  "Application / Use Case": {
-    "Organ Preservation": 0.92,
-    "Viability Assessment": 1.15,
-    "Physiologic Transport": 1.05,
-    "Reconditioning Marginal Organs": 1.18,
-    "Others (Research Use / Protocol development)": 1.10
+  "By Well Location": {
+    "Onshore Wells": 0.95,
+    "Offshore Wells": 1.12
+  },
+  "By Well Lifecycle Stage": {
+    "Well Construction": 0.90,
+    "Well Repair and Intervention": 1.08,
+    "Well Abandonment and Decommissioning": 1.30
   },
   "By End User": {
-    "Hospitals & Clinics": 0.98,
-    "Specialty Clinic/Centers": 1.10,
-    "Transplant Centers": 1.08,
-    "Others (Research Institutes/Centers, Organ Procurement Organizations, etc.)": 1.05
+    "National Oil Companies": 0.95,
+    "International Oil Companies": 0.90,
+    "Independent Exploration and Production Companies": 1.05,
+    "Geothermal Project Developers": 1.40,
+    "Carbon Capture and Storage Project Operators": 1.60
   }
 };
 
-// Volume multiplier: units per USD Million (rough: ~500 units per $1M for perfusion devices)
-const volumePerMillionUSD = 480;
+// Volume multiplier: number of cementing jobs per USD Million (~1 job per $300K)
+const volumePerMillionUSD = 3.3;
 
 // Seeded pseudo-random for reproducibility
 let seed = 42;
@@ -200,4 +212,4 @@ console.log('Generated value.json and volume.json successfully');
 console.log('Value geographies:', Object.keys(valueData).length);
 console.log('Volume geographies:', Object.keys(volumeData).length);
 console.log('Segment types:', Object.keys(valueData['North America']));
-console.log('Sample - North America, By Type:', JSON.stringify(valueData['North America']['By Type'], null, 2));
+console.log('Sample - North America, By Service Type:', JSON.stringify(valueData['North America']['By Service Type'], null, 2));

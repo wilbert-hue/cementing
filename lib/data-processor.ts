@@ -259,7 +259,7 @@ export function filterData(
         'Europe': ['U.K.', 'Germany', 'Italy', 'France', 'Spain', 'Russia', 'Rest of Europe'],
         'Asia Pacific': ['China', 'India', 'Japan', 'South Korea', 'ASEAN', 'Australia', 'Rest of Asia Pacific'],
         'Latin America': ['Brazil', 'Argentina', 'Mexico', 'Rest of Latin America'],
-        'Middle East & Africa': ['GCC', 'South Africa', 'Rest of Middle East & Africa']
+        'Middle East & Africa': ['GCC', 'Nigeria', 'Angola', 'Egypt', 'Algeria', 'South Africa', 'Rest of Middle East & Africa']
       }
 
       // If a region is selected and this record is a country in that region, include it
@@ -973,7 +973,7 @@ export function prepareGroupedBarData(
           'Europe': ['U.K.', 'Germany', 'Italy', 'France', 'Spain', 'Russia', 'Rest of Europe'],
           'Asia Pacific': ['China', 'India', 'Japan', 'South Korea', 'ASEAN', 'Australia', 'Rest of Asia Pacific'],
           'Latin America': ['Brazil', 'Argentina', 'Mexico', 'Rest of Latin America'],
-          'Middle East & Africa': ['GCC', 'South Africa', 'Rest of Middle East & Africa']
+          'Middle East & Africa': ['GCC', 'Nigeria', 'Angola', 'Egypt', 'Algeria', 'South Africa', 'Rest of Middle East & Africa']
         }
 
         records.forEach(record => {
@@ -1075,7 +1075,7 @@ export function prepareGroupedBarData(
             'Europe': ['U.K.', 'Germany', 'Italy', 'France', 'Spain', 'Russia', 'Rest of Europe'],
             'Asia Pacific': ['China', 'India', 'Japan', 'South Korea', 'ASEAN', 'Australia', 'Rest of Asia Pacific'],
             'Latin America': ['Brazil', 'Argentina', 'Mexico', 'Rest of Latin America'],
-            'Middle East & Africa': ['GCC', 'South Africa', 'Rest of Middle East & Africa']
+            'Middle East & Africa': ['GCC', 'Nigeria', 'Angola', 'Egypt', 'Algeria', 'South Africa', 'Rest of Middle East & Africa']
           }
 
           // Check if this record's geography should be aggregated under a parent
@@ -1278,7 +1278,7 @@ export function prepareLineChartData(
           'Europe': ['U.K.', 'Germany', 'Italy', 'France', 'Spain', 'Russia', 'Rest of Europe'],
           'Asia Pacific': ['China', 'India', 'Japan', 'South Korea', 'ASEAN', 'Australia', 'Rest of Asia Pacific'],
           'Latin America': ['Brazil', 'Argentina', 'Mexico', 'Rest of Latin America'],
-          'Middle East & Africa': ['GCC', 'South Africa', 'Rest of Middle East & Africa']
+          'Middle East & Africa': ['GCC', 'Nigeria', 'Angola', 'Egypt', 'Algeria', 'South Africa', 'Rest of Middle East & Africa']
         }
 
         let mappedGeo = record.geography
@@ -1814,7 +1814,7 @@ export function prepareIntelligentMultiLevelData(
     'Europe': ['U.K.', 'Germany', 'Italy', 'France', 'Spain', 'Russia', 'Rest of Europe'],
     'Asia Pacific': ['China', 'India', 'Japan', 'South Korea', 'ASEAN', 'Australia', 'Rest of Asia Pacific'],
     'Latin America': ['Brazil', 'Argentina', 'Mexico', 'Rest of Latin America'],
-    'Middle East & Africa': ['GCC', 'South Africa', 'Rest of Middle East & Africa']
+    'Middle East & Africa': ['GCC', 'Nigeria', 'Angola', 'Egypt', 'Algeria', 'South Africa', 'Rest of Middle East & Africa']
   }
 
   // Check if we need Global-to-geography mapping (for any non-Global geography selection)

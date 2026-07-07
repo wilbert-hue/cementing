@@ -204,7 +204,7 @@ export default function DashboardPage() {
                 Coherent Dashboard
               </h1>
               <h2 className="text-sm text-black">
-                {dashboardName || 'Global Normothermic Machine Perfusion Market'}
+                {dashboardName || 'Global Well Cementing Services Market'}
               </h2>
             </div>
           </div>
@@ -395,7 +395,7 @@ export default function DashboardPage() {
                                 : 'border-transparent text-black hover:text-black hover:border-gray-300'
                             }`}
                           >
-                            👤 Customer Intelligence
+                            👥 Customer Intelligence
                           </button>
                         )}
                       </>
@@ -508,7 +508,7 @@ export default function DashboardPage() {
                     {activeTab === 'customer-intelligence-database' && (
                       <div id="customer-intelligence-database-chart">
                         <CustomerIntelligenceDatabase
-                          title="Customer Intelligence Database"
+                          title="Customer Intelligence"
                           height={600}
                         />
                       </div>
@@ -605,9 +605,9 @@ export default function DashboardPage() {
 
                     {isChartVisible('customer-intelligence-database') && (
                       <div className="border-b pb-8">
-                        <h3 className="text-lg font-semibold text-black mb-4">👤 Customer Intelligence Database</h3>
+                        <h3 className="text-lg font-semibold text-black mb-4">👥 Customer Intelligence</h3>
                         <CustomerIntelligenceDatabase
-                          title="Customer Intelligence Database"
+                          title="Customer Intelligence"
                           height={600}
                         />
                       </div>
